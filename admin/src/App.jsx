@@ -1,10 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
+// Backend manzili (Render). Vercel'da VITE_API_URL orqali beriladi.
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 const money = (n) => Number(n).toLocaleString('ru-RU') + " so'm";
 const fmt = (d) => new Date(d).toLocaleString('uz-UZ', { dateStyle: 'medium', timeStyle: 'short' });
 
 async function api(path, opts = {}) {
-  const r = await fetch('/api/admin' + path, {
+  const r = await fetch(API_URL + '/api/admin' + path, {
     ...opts,
     headers: {
       'Content-Type': 'application/json',

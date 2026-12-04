@@ -2,8 +2,11 @@ export const tg = window.Telegram?.WebApp;
 tg?.ready?.();
 tg?.expand?.();
 
+// Backend manzili (Render). Vercel'da VITE_API_URL orqali beriladi.
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 async function req(path, opts = {}) {
-  const r = await fetch('/api/client' + path, {
+  const r = await fetch(API_URL + '/api/client' + path, {
     ...opts,
     headers: {
       'Content-Type': 'application/json',

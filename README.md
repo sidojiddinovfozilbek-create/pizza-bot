@@ -23,3 +23,13 @@ Telegram mini app orqali pizza buyurtma qilish uchun bot.
    ```
    npm start
    ```
+
+## Deploy
+
+- **Backend (bot + API)** — Render. Sozlamalar `render.yaml` faylida.
+  Render'da bot webhook rejimida ishlaydi; kompyuterda (`start.bat`) avvalgidek polling rejimida.
+- **Frontend** — Vercel'da ikkita loyiha:
+  - `miniapp` (Root Directory: `miniapp`)
+  - `admin` (Root Directory: `admin`)
+
+  Ikkalasiga ham `VITE_API_URL` = Render manzili beriladi.
