@@ -1,0 +1,14 @@
+node_modules
+.env
+dist
+
+# Loglar
+*.log
+*.err
+*.out
+server
+tunnel
+
+# Tunnel dasturlari (kod emas)
+*.exe
+ngrok
